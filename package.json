@@ -1,0 +1,19 @@
+{
+  "name": "devflow-visualizer-root",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "frontend:dev": "npm --prefix frontend run dev -- -p 3001",
+    "frontend:install": "npm install -w frontend",
+    "backend:run": "mvn -f backend/pom.xml spring-boot:run",
+    "backend:install": "mvn -f backend/pom.xml clean install",
+    "dev": "npm run frontend:dev",
+    "install-all": "npm install && npm run backend:install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
